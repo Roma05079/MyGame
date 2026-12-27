@@ -39,10 +39,10 @@ html,body.tv{height:100%}body.tv{overflow:hidden;display:block}
 .tv button:focus{outline:6px solid #4cc3ff;outline-offset:3px}
 .tv #app{position:fixed;left:0;top:0;width:100%;height:100%;max-width:none;min-height:0;padding:0;overflow:hidden}
 .tv #stage{position:absolute;left:50%;top:50%;width:1200px}.tv #top{position:static}
-.tv #cols{display:flex;align-items:center;margin-top:10px}
-.tv #L{width:380px;flex:none;margin-right:30px}.tv #R{flex:1;min-width:0}
+.tv #cols{position:relative;min-height:600px}
+.tv #L{position:absolute;left:0;top:60px;width:380px}.tv #R{margin-left:410px}
 .tv #L>svg{display:block;width:380px;height:475px;max-height:none}
-.tv h1{margin:8px 0;font-size:34px}.tv .row>button{flex:1;min-width:0;margin-right:8px}.tv .row svg{display:block;width:100%;height:170px;max-height:none}
+.tv h1{margin:8px 0;font-size:34px}.tv .row>button{-webkit-flex:1;flex:1;min-width:0;margin-right:8px}.tv .row svg{display:block;width:100%;height:170px;max-height:none}
 .tv .grid{grid-template-columns:repeat(10,1fr)}.tv .grid button{padding:8px 0}
 .tv .phone{margin:0 90px}.tv .time{font-size:44px}.tv .cal{margin:8px 260px}.tv .cal b{font-size:80px}
 </style><button id="tvb"></button><div id="app"></div><script>
@@ -73,8 +73,8 @@ const isTv=()=>document.body.classList.contains('tv');
 function arrange(){const st=document.createElement('div');st.id='stage';while($.firstChild)st.appendChild($.firstChild);$.appendChild(st);
 const hero=[].find.call(st.children,e=>e.tagName.toLowerCase()==='svg');if(!hero)return;
 const cols=document.createElement('div'),l=document.createElement('div'),r=document.createElement('div');cols.id='cols';l.id='L';r.id='R';
-[].slice.call(st.children).forEach(e=>{if(e!==hero&&e.id!=='top'&&e.className!=='bar')r.appendChild(e)});l.appendChild(hero);cols.appendChild(l);cols.appendChild(r);st.appendChild(cols)}
-function fit(){const st=document.getElementById('stage');if(!isTv()||!st)return;st.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth*.95/1200,innerHeight*.9/st.offsetHeight)+')';$.scrollTop=$.scrollLeft=0}
+[].slice.call(st.children).forEach(e=>{if(e!==hero)r.appendChild(e)});l.appendChild(hero);cols.appendChild(l);cols.appendChild(r);st.appendChild(cols)}
+function fit(){const st=document.getElementById('stage');if(!isTv()||!st)return;st.style.webkitTransform=st.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth*.95/1200,innerHeight*.9/st.offsetHeight)+')';$.scrollTop=$.scrollLeft=0}
 function focusFirst(){const b=$.querySelector('button:enabled');if(b)b.focus();fit()}
 function show(h,acts=[]){last=[h,acts];$.innerHTML=h;$.querySelectorAll('[data-a]').forEach((b,i)=>b.onclick=()=>{snd(520,780);acts[i]()});scrollTo(0,0);if(isTv()){arrange();focusFirst();setTimeout(fit,400)}}
 const btn=t=>`<button data-a>${t}</button>`;

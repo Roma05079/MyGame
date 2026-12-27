@@ -1,103 +1,90 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>До события: 100 уровней</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Своя игра</title>
+<meta name="claude:search" content="Викторина на русском в духе «Своей игры»: 200 тем по три раунда, режим для одного игрока с секундомером и режим ведущего для телевизора с командами и котом в мешке. Тёмно-синее табло.">
 <style>
-*{box-sizing:border-box;margin:0;font-family:Montserrat,system-ui,sans-serif}
-body{background:#1b0f18;display:flex;justify-content:center}
-#app{width:100%;max-width:430px;min-height:100dvh;padding:8px 12px 20px;text-align:center;color:#fff;background:#e0416f repeating-linear-gradient(135deg,#ffffff14 0 22px,#0000 22px 44px)}
-#top{display:flex;gap:6px}#top div{flex:1;background:#160d14;border:2px solid #000;border-radius:12px;padding:5px;font-size:10px}#top b{display:block;font-size:17px}
-h1{font-size:29px;font-weight:900;text-transform:uppercase;margin:12px 0;text-shadow:-2px -2px #160d14,2px -2px #160d14,-2px 2px #160d14,2px 4px #160d14}
-h1 i{font-style:normal;color:#ffd23f}
-.card{background:#fff6e4;color:#160d14;border:4px solid #160d14;border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 7px #0004;font-weight:700;animation:p .3s}
-@keyframes p{from{transform:scale(.85)}}
-button{font-weight:900;font-size:17px;cursor:pointer;border:3px solid #160d14;border-radius:16px;padding:12px;background:#ffd23f;color:#160d14;box-shadow:0 5px #160d14;width:100%;margin-top:10px}
-button:active{transform:translateY(4px);box-shadow:0 1px #160d14}button:disabled{opacity:.45}
-.row{display:flex;gap:10px}.row button{background:#fff6e4;padding:6px;font-size:14px}.row small{display:block;font-weight:600}
-svg{width:100%;max-height:36vh}.row svg{background:#b9e2f5;border-radius:10px;height:110px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.grid button{padding:10px 0;margin:0}
-
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap');
-body{background:radial-gradient(circle at 50% 0,#5a1f45,#12080f)}
-#app{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 30%,#ff8fb0,#0000 60%),repeating-linear-gradient(135deg,#ffffff12 0 22px,#0000 22px 44px),linear-gradient(#e8487a,#8e2168)}
-#top{position:sticky;top:4px;z-index:5}#top div{background:linear-gradient(#35202f,#130a11);border-color:#ffd23f88;box-shadow:0 5px 12px #0006}#top b{color:#ffe38a}
-h1{letter-spacing:.5px;animation:p .4s cubic-bezier(.2,1.8,.4,1)}
-.card{background:linear-gradient(#fffdf7,#ffeccb);box-shadow:0 8px 0 #160d14,0 18px 30px #0006}
-button{background:linear-gradient(#ffe77a,#ffbd2e);text-transform:uppercase}
-.row button{background:linear-gradient(#fff,#ffeccb);animation:p .35s}
-svg{filter:drop-shadow(0 10px 8px #0005)}#app>svg{animation:br 3s ease-in-out infinite;transform-origin:bottom}
-@keyframes br{50%{transform:scale(1.015,1.025)}}
-.bar{height:14px;background:#160d14;border-radius:9px;margin-top:8px;padding:3px}.bar u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff4f81,#ffd23f)}
-.phone{background:linear-gradient(#4a2f78,#21163d);border:9px solid #0d0810;border-radius:38px;padding:14px;margin:12px 20px;box-shadow:0 20px 35px #0007}
-.time{font-size:58px;font-weight:900}.phone .card{text-align:left;font-size:13px}
-.cal{padding:0;overflow:hidden;margin:16px 50px;transform:rotate(-3deg)}.cal em{display:block;background:#ef2f4f;color:#fff;padding:10px;font-style:normal}.cal b{font-size:100px;display:block;line-height:1.15}
-.fx{position:fixed;top:-30px;z-index:9;pointer-events:none;animation:f 2.2s linear forwards}@keyframes f{to{transform:translateY(105vh) rotate(500deg)}}
-svg.i{width:1.3em;height:1.3em;vertical-align:-.3em;filter:none}
-body{flex-direction:column;align-items:center}
-#tvb{width:auto;margin:6px;padding:6px 18px;font-size:14px}
-button:focus-visible,.tv button:focus{outline:6px solid #4cc3ff;outline-offset:3px}
-
-html,body.tv{height:100%}body.tv{overflow:hidden;display:block}
-.tv #tvb{position:fixed;right:6px;bottom:4px;z-index:20;margin:0;padding:4px 12px;font-size:12px}
-.tv button:focus{outline:6px solid #4cc3ff;outline-offset:3px}
-.tv #app{position:fixed;left:0;top:0;width:100%;height:100%;max-width:none;min-height:0;padding:0;overflow:hidden}
-.tv #stage{position:absolute;left:50%;top:50%;width:1200px}.tv #top{position:static}
-.tv #cols{position:relative;min-height:600px}
-.tv #L{position:absolute;left:0;top:60px;width:380px}.tv #R{margin-left:410px}
-.tv #L>svg{display:block;width:380px;height:475px;max-height:none}
-.tv h1{margin:8px 0;font-size:34px}.tv .row>button{-webkit-flex:1;flex:1;min-width:0;margin-right:8px}.tv .row svg{display:block;width:100%;height:170px;max-height:none}
-.tv .grid{grid-template-columns:repeat(10,1fr)}.tv .grid button{padding:8px 0}
-.tv .phone{margin:0 90px}.tv .time{font-size:44px}.tv .cal{margin:8px 260px}.tv .cal b{font-size:80px}
-</style><button id="tvb"></button><div id="app"></div><script>
-const names="Соня0 Макс1 Лера0 Тимур1 Даша0 Гоша1 Алина0 Паша1 Вика0 Артём1 Нина Петровна0 Дядя Витя1 Катя0 Руслан1 Полина0 Сева1 Жанна0 Лёва1 Маша0 Борис1".split(/(?<=[01]) /).map(s=>[s.slice(0,-1),+s.slice(-1)]);
-const sits=[["Бывший женится","свадьбы","Приходи, посмотришь, как выглядят нормальные люди."],["Встреча выпускников","встречи","Королева класса спрашивает, жив(а) ли ты вообще."],["Собеседование мечты","интервью","Ждём вас. У нас строгий дресс-код."],["Первое свидание","свидания","Ты точно как на фото? Фото 2015 года…"],["Юбилей бабушки","юбилея","Будет вся родня и тётя с вопросами."],["Кастинг на ТВ","кастинга","Камера прибавляет пять кило и все прыщи."],["Отпуск с бывшими друзьями","отпуска","Мы тебя зовём из вежливости."],["Знакомство с родителями","ужина","Мама замечает всё. Вообще всё."],["Фото на паспорт","съёмки","С этим лицом жить десять лет."],["Корпоратив","корпоратива","Директор вручает премию лично на сцене."],["Конкурс красоты двора","конкурса","Главный приз: уважение соседки Зины."],["Свадьба сестры","свадьбы","Ты в первом ряду гостей. Не позорь меня."],["Реалити-шоу","эфира","Вас выбрали как «до». Докажите обратное."],["Выпускной","выпускного","Твоя краш будет танцевать рядом."],["Повышение","презентации","Клиенты из Милана будут смотреть на вас."],["Случайный вирусный ролик","интервью блогеру","Ты мем. Второй выпуск снимаем скоро."],["Новый сосед","новоселья","Заходи, если найдёшь что надеть."],["Месть коллеге","банкета","Она сказала, что ты придёшь в пижаме."],["Открытие своей лавки","открытия","Покупатели встречают по одёжке."],["Бал в ДК","бала","Партнёр уже нервничает."],["Суд над котом соседей (шуточный)","спектакля","Ты играешь адвоката. Выгляди солидно."],["Рекламная съёмка","рекламы","Нам нужно сияние, а не это."],["Годовщина родителей","банкета","Папа нанял фотографа."],["Марафон знакомств","вечера","Три минуты на первое впечатление."],["Встреча с кумиром","автограф-сессии","Не упади в обморок. И причешись."]];
-const C=[["Брови",["Разделить монобровь","Придать форму","Идеальный изгиб"]],["Причёска",["Убрать колтуны","Ровный цвет","Укладка"]],["Кожа",["Умыться как следует","Лечить прыщи","Сияние"]],["Глаза",["Выспаться","Патчи","Яркий взгляд"]],["Одежда",["Постирать","Новый образ","Наряд мечты"]],["Осанка и улыбка",["Убрать крошку","Улыбнуться","Уверенность"]]];
-const $=document.getElementById('app');let L,S;
-function hero(v){const g=L.man,s=L.skin,h=v[1]>1?L.hair:'#6b4a35',o='stroke="#160d14" stroke-width="4"',P=(d,f='none')=>`<path d="${d}" fill="${f}" ${o} stroke-linecap="round"/>`,c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
-let a=`<svg viewBox="0 0 200 250"><defs><radialGradient id="k" cx=".4" cy=".35" r=".7"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#8a2f20" stop-opacity=".28"/></radialGradient></defs><ellipse cx="100" cy="244" rx="80" ry="7" fill="#0003"/>`;if(!g)a+=P("M38 100Q25 20 100 28Q175 20 162 100L170 175Q100 190 30 175Z",h);
-a+=P("M45 250Q45 175 100 175Q155 175 155 250Z",[ '#d99a2b','#8a8f6a',L.col,L.col][v[4]]);
-a+=P('M62 195q-8 25-6 55M138 195q8 25 6 55')+P('M82 160v24q18 14 36 0v-24',s)+c(48,240,11,s)+c(152,240,11,s);if(v[4]>1)a+=P('M80 182q20 30 40 0','none')+c(100,200,4,'#fff');if(!v[4])a+=c(70,215,8,'#7a5220')+c(128,232,11,'#7a5220');if(v[4]>2)a+=P("M80 180L100 215L120 180",'#fff')+c(100,228,5,'#ffd23f');
-a+=`<ellipse cx="100" cy="110" rx="58" ry="66" fill="${s}" ${o}/>`;
-a+=c(42,112,12,s)+c(158,112,12,s);if(v[4]>2)a+=c(42,127,5,'#ffd23f')+c(158,127,5,'#ffd23f');a+=`<ellipse cx="100" cy="110" rx="58" ry="66" fill="url(#k)"/>`;a+=P(g?"M42 100Q35 35 100 36Q170 35 158 100Q130 55 42 100Z":"M43 95Q55 40 105 45Q150 48 158 95Q120 65 43 95Z",h);
-if(!v[1])a+=P("M60 45q-30-35 15-28q10-25 35-8q35-15 30 20q30 5 5 25M45 70l-22-8M155 65l22-14",h);
-if(v[1]>1)a+='<path d="M62 68q22-22 55-18" fill="none" stroke="#fff6" stroke-width="7" stroke-linecap="round"/>';if(v[1]>2)a+=c(140,58,10,'#ffd23f');
-for(const x of[75,125]){if(v[3]<2)a+=P(`M${x-17} 126q17 ${v[3]?8:16} 34 0`);a+=`<circle cx="${x}" cy="108" r="18" fill="#fff" ${o}/>`+c(x,v[3]?108:112,9,'#5a3420')+c(x,v[3]?108:112,5,'#160d14')+c(x+3,v[3]?104:108,2.5,'#fff');if(v[3]>2)a+=c(x+3,105,3,'#fff')+P(`M${x-16} 98l-8-7`)}
-a+=v[0]?[`M57 83q18-6 35 0M108 83q18-6 35 0`,`M57 84q18-9 35-2M108 82q18-7 35 2`,`M57 85q20-18 36-5M107 80q16-13 36 5`][v[0]-1].replace(/^/,'<path fill="none" stroke="#3a241a" stroke-width="'+(9-v[0]*1.5)+'" stroke-linecap="round" d="')+'"/>':'<path d="M55 84Q100 70 145 84" stroke="#160d14" stroke-width="13" fill="none"/>';
-for(let i=0;i<[14,8,3,0][v[2]];i++)a+=c(55+i*37%92,128+i*23%32,3,'#d4544a');if(v[2]>2)a+=c(62,138,10,'#ff7d9066')+c(138,138,10,'#ff7d9066');
-a+=c(100,130,9,'#e58a72')+P(v[5]<2?"M85 157q15-6 30 0":v[5]<3?"M82 151q18 17 36 0":"M78 148q22 30 44 0Z",v[5]>2?'#fff':'none');
-if(!v[5])a+=c(118,163,6,'#7a4a20');return a+'</svg>'}
-let ac;function snd(...n){try{ac=ac||new AudioContext();ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
-function fx(n,ch){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='fx';d.innerHTML=ic(ch[i%ch.length]);d.style.cssText=`left:${Math.random()*100}vw;animation-delay:${Math.random()*.6}s;font-size:${18+Math.random()*18}px`;document.body.append(d);setTimeout(()=>d.remove(),3000)}}
-const ICONS={bag:'<path d="M8 7V4h8v3" fill="none"/><rect x="2" y="7" width="20" height="14" rx="3" fill="#b9713b"/><path d="M2 13h20" fill="none"/>',mail:'<rect x="2" y="5" width="20" height="14" rx="3" fill="#ef2f4f"/><path d="M3 7l9 7 9-7" fill="none" stroke="#fff"/>',check:'<circle cx="12" cy="12" r="10" fill="#3fbf6f"/><path d="M7 12l4 4 6-8" fill="none" stroke="#fff" stroke-width="3"/>',star:'<path d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.700l-6.300 3.800 1.700-7.200L2 9.600 9 9z" fill="#ffd23f"/>',heart:'<path d="M12 21C-6 9 6-3 12 7c6-10 18 2 0 14z" fill="#ff4f81"/>',confetti:'<rect x="7" y="3" width="9" height="18" rx="2" fill="#4cc3ff"/>'},ic=n=>`<svg class="i" viewBox="0 0 24 24" stroke="#160d14" stroke-width="1.5" stroke-linejoin="round">${ICONS[n]}</svg>`;
-const beauty=()=>Math.min(100,1+S.v.reduce((x,y)=>x+y)*11/2|0);
-const hud=()=>`<div id="top"><div>ДО ${L.ev.toUpperCase()}<b>${L.days-S.day+1} дн.</b></div><div>КРАСОТА<b>${beauty()}% / ${L.goal}%</b></div><div>БЮДЖЕТ<b>${S.money} руб.</b></div></div><div class="bar"><u style="width:${Math.min(100,beauty()/L.goal*100)}%"></u></div>`;
-let last;
-const isTv=()=>document.body.classList.contains('tv');
-function arrange(){const st=document.createElement('div');st.id='stage';while($.firstChild)st.appendChild($.firstChild);$.appendChild(st);
-const hero=[].find.call(st.children,e=>e.tagName.toLowerCase()==='svg');if(!hero)return;
-const cols=document.createElement('div'),l=document.createElement('div'),r=document.createElement('div');cols.id='cols';l.id='L';r.id='R';
-[].slice.call(st.children).forEach(e=>{if(e!==hero)r.appendChild(e)});l.appendChild(hero);cols.appendChild(l);cols.appendChild(r);st.appendChild(cols)}
-function fit(){const st=document.getElementById('stage');if(!isTv()||!st)return;st.style.webkitTransform=st.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth*.95/1200,innerHeight*.9/st.offsetHeight)+')';$.scrollTop=$.scrollLeft=0}
-function focusFirst(){const b=$.querySelector('button:enabled');if(b)b.focus();fit()}
-function show(h,acts=[]){last=[h,acts];$.innerHTML=h;$.querySelectorAll('[data-a]').forEach((b,i)=>b.onclick=()=>{snd(520,780);acts[i]()});scrollTo(0,0);if(isTv()){arrange();focusFirst();setTimeout(fit,400)}}
-const btn=t=>`<button data-a>${t}</button>`;
-function menu(){let h='<h1>До <i>события</i></h1><div class="card">100 уровней. Выбери любой</div><div class="grid">',f=[];for(let n=1;n<=100;n++){h+=`<button data-a>${n}</button>`;f.push(()=>start(n))}show(h+'</div>',f)}
-function need(k,q,cost,days){let z=7;const R=()=>(z=z*48271%2147483647)/2147483647;for(let pay=2000;;pay+=100){z=7;let win=0;for(let g=0;g<600;g++){let m=7200,v=[0,0,0,0,0,0],t=0;for(let d=0;d<days&&t<k;d++){const i=[0,1,2,3,4,5].filter(i=>v[i]<3).sort(()=>R()-.5).slice(0,2).sort((a,b)=>v[a]-v[b]).find(i=>m>=cost[v[i]]);if(i!==undefined){m-=cost[v[i]];v[i]++;t++}else m+=pay;if(R()<.12+.25*q)m=Math.max(0,m-Math.round([300,400,500][R()*3|0]*(1+q)/100)*100)}if(t>=k)win++}if(win>=600*(.92-.3*q))return pay}}
-function start(n){const i=n-1,[name,man]=names[i%20],t=sits[(i+(i/25|0)*0)%25],q=i/99,k=Math.round(8+6*q),cost=[1500,2600,4000].map(c=>Math.round(c*(1+.3*q)/100)*100),days=Math.round(11+10*q),pay=need(k,q,cost,days);
-L={n,name,man,title:t[0],ev:t[1],msg:t[2],days,goal:1+(k*11/2|0),cost,pay,q,skin:['#f6c7a0','#e8ad82','#ffd9bd','#b97c58'][(i+(i/20|0))%4],hair:['#e3a23c','#7a2e2e','#2d2a55','#c65d8c'][i*3%4],col:['#e0416f','#3b82c4','#7357b8','#2f9c74','#333'][i%5]};
-S={day:1,money:7200,v:[0,0,0,0,0,0]};
-show(`<h1>Уровень ${n}<br><i>${L.title}</i></h1><div class="phone"><div>суббота</div><div class="time">23:12</div><div class="card">${ic('mail')} Письмецо · ${name}<p style="font-size:18px;margin-top:8px">«${L.msg}»</p></div></div>${hero(S.v)}${btn('Я приду. Но по-своему.')}`,[()=>show(`${hud()}<h1><i>${days} дней</i><br>до ${L.ev}</h1><div class="card cal"><em>ДО ${L.ev.toUpperCase()}</em><b>${days}</b><p>ДНЕЙ</p><br></div><div class="card">Цель: красота ${L.goal}%</div>${btn('Начать')}`,[day])])}
-function day(){if(beauty()>=L.goal||S.day>L.days)return end();
-const free=S.v.map((x,i)=>i).filter(i=>S.v[i]<3).sort(()=>Math.random()-.5).slice(0,2);
-let h=hud()+`<h1>День ${S.day}<br><i>Что улучшить?</i></h1>${hero(S.v)}<div class="row">`,f=[];
-free.forEach((i,k)=>{const lv=S.v[i],v=[...S.v];v[i]++;h+=`<button data-a ${S.money<L.cost[lv]?'disabled':''}>${'АБ'[k]} · ${C[i][0]}${hero(v)}<small>${C[i][1][lv]}</small>${L.cost[lv]} руб.</button>`;f.push(()=>{S.money-=L.cost[lv];S.v[i]++;next(C[i][1][lv]+' '+ic('check'))})});
-h+='</div>'+btn(ic('bag')+` Подработка +${L.pay} руб.`);
-f.push(()=>{S.money+=L.pay;next(`Смена отработана: +${L.pay} руб.`)});show(h,f)}
-function next(t){snd(660,880,1100);S.day++;let e='';let m2;if(Math.random()<.12+.25*L.q){const [s,m]=[['Кот разбил крем',-300],['Сломался каблук/ремень',-400],['Порвалась одежда',-500]][Math.random()*3|0];m2=Math.round(m*(1+L.q)/100)*100;S.money=Math.max(0,S.money+m2);e=`<div class="card">${s}: ${m2} руб.</div>`}
-show(`${hud()}<h1><i>${t}</i></h1>${hero(S.v)}${e}${btn('Дальше')}`,[day]);fx(10,['star'])}
-function end(){const w=beauty()>=L.goal;
-show(`${hud()}<h1>${w?'Все в <i>шоке!</i>':'Не <i>успели…</i>'}</h1>${hero(S.v)}<div class="card">${w?L.name+': преображение удалось!':'Не хватило красоты. Попробуй ещё раз.'}</div>${btn(w&&L.n<100?'Следующий уровень':'Ещё раз')}${btn('Все уровни')}`,[()=>start(w&&L.n<100?L.n+1:L.n),menu]);if(w){fx(60,['star','heart','confetti']);snd(523,659,784,1046)}else snd(400,300,200)}
-const tvb=document.getElementById('tvb'),B=document.body;
-const label=()=>tvb.textContent=B.classList.contains('tv')?'Телефон':'ТВ режим';
-tvb.onclick=()=>{const on=B.classList.toggle('tv');label();try{if(on)document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}show(...last)};
-onresize=fit;label();
-onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];if(!d||!B.classList.contains('tv'))return;e.preventDefault();const b=[...B.querySelectorAll('button:enabled')],step=e.key.match(/Up|Down/)&&$.querySelector('.grid')?10:1;b[(b.indexOf(document.activeElement)+d*step+b.length)%b.length].focus()};
-menu();
-</script></html>
+:root{--bg:#09071a;--board:#06105a;--line:#c9ccdf;--ink:#fff;--gold:#ffd23f;--ok:#00c853;--no:#d50000;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Tinos,serif;text-align:center}
+html.tv{font-size:max(16px,1.35vw)}
+main{max-width:68rem;margin:auto;padding:1rem}
+h1{font-size:2.4rem}h2{margin:.6rem}
+button,input{font:inherit;font-size:1.15rem;border:2px solid var(--line);padding:.6em 1em;background:var(--board);color:var(--ink)}
+button{cursor:pointer}button:focus-visible,input:focus-visible{outline:4px solid var(--gold)}
+input[type=color]{width:4rem;height:3rem;padding:2px}
+.big{display:block;width:100%;max-width:26rem;margin:1rem auto;font-size:1.6rem}
+svg{vertical-align:middle;max-width:100%}
+#kb{margin-top:1rem}#kb .k{width:9.2%;max-width:3.5rem;margin:.3%;padding:.6em 0;touch-action:manipulation}#kb [data-a]{margin-top:.5rem}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:4px}
+.row{display:grid;grid-template-columns:minmax(6.5rem,2.2fr) repeat(5,1fr)}
+.row>*{border:1px solid var(--line);margin:0;padding:.9rem .1rem;background:var(--board);display:flex;align-items:center;justify-content:center;min-width:0}
+.row button{text-decoration:underline;font-weight:bold}
+.row button.ok{background:var(--ok)}.row button.no{background:var(--no)}.row button.used{background:#000;color:#000;cursor:default}
+.full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.5rem;padding:1rem;z-index:5}
+.q{font-size:2rem;margin:1.5rem 0}.time{font-size:4rem;font-variant-numeric:tabular-nums}
+.score{display:inline-block;margin:.3rem;padding:.4rem 1rem;border-bottom:6px solid}
+@media(max-width:500px){.row{font-size:.8rem}.row button{font-size:.85rem}}
+</style></head><body><main id="app"></main>
+<script>
+const app=document.getElementById('app'),PR=[100,200,300,400,500];
+const THEMES='География,Сладости,Космос,Животные,Футбол,Кино,Музыка,История России,Мультфильмы,Еда,Океан,Динозавры,Автомобили,Сказки,Химия,Физика,Биология,Математика,Литература,Живопись,Архитектура,Мифы Древней Греции,Древний Египет,Рим,Средневековье,Пираты,Рыцари,Викинги,Самураи,Индейцы,Столицы мира,Флаги,Реки,Горы,Острова,Пустыни,Вулканы,Леса,Погода,Планеты,Звёзды,Космонавты,Изобретения,Учёные,Компьютеры,Интернет,Видеоигры,Роботы,Телефоны,Самолёты,Поезда,Корабли,Велосипеды,Хоккей,Баскетбол,Теннис,Волейбол,Плавание,Бокс,Шахматы,Олимпийские игры,Формула-1,Гимнастика,Фигурное катание,Лыжи,Фрукты,Овощи,Напитки,Шоколад,Мороженое,Выпечка,Сыры,Специи,Кухни мира,Фастфуд,Кошки,Собаки,Лошади,Птицы,Рыбы,Насекомые,Змеи,Хищники,Морские обитатели,Домашние питомцы,Цветы,Деревья,Грибы,Ягоды,Заповедники,Тело человека,Медицина,Витамины,Спорт,Танцы,Театр,Цирк,Балет,Опера,Фотография,Мода,Обувь,Ювелирные камни,Металлы,Деньги,Профессии,Школа,Праздники,Новый год,Дни рождения,Зима,Весна,Лето,Осень,Россия,Франция,Италия,Испания,Германия,Англия,США,Япония,Китай,Индия,Бразилия,Мексика,Австралия,Африка,Антарктида,Турция,Греция,Египет,Москва,Санкт-Петербург,Пушкин,Гоголь,Чуковский,Гарри Поттер,Властелин колец,Шерлок Холмс,Супергерои,Комиксы,Аниме,Советское кино,Голливуд,Рок-музыка,Поп-музыка,Классическая музыка,Музыкальные инструменты,Русские народные сказки,Пословицы,Фразеологизмы,Русский язык,Английский язык,Языки мира,Алфавиты,Имена,Цвета,Числа,Фигуры,Время и часы,Календарь,Карты,Путешествия,Туризм,Отели,Метро,Дороги,Мосты,Замки,Дворцы,Музеи,Чудеса света,Рекорды,Загадки природы,Экология,Энергия,Электричество,Магниты,Свет,Звук,Вода,Огонь,Воздух,Камни,Строительство,Инструменты,Мебель,Бытовая техника,Игрушки,Конструкторы,Настольные игры,Головоломки,Фокусы,Рыбалка,Поход,Сад и огород,Ферма,Транспорт будущего,Секретные агенты'.split(',');let round=0,view=0;const busy={};
+async function gen(t,r){
+ const all=Object.values(save.q[t]||{}).flatMap(x=>x.cats.flatMap(c=>c.items)),uq=new Set(all.map(x=>norm(x.q))),ua=new Set(all.map(x=>norm(x.a)));
+ const sample=await claude.use('sample');if(!sample)throw 0;
+ const p=`Составь раунд викторины на русском по теме «${THEMES[t]}». Все категории и вопросы строго по этой теме. 6 категорий по 5 вопросов от лёгкого к сложному, шестая категория называется «Картинки». Ответ: 1–3 слова, только достоверные факты. Только в «Картинках» у вопроса есть поле svg: простой рисунок по теме (xmlns, viewBox, до 500 символов) без подписи с ответом, вопрос спрашивает, что нарисовано. Нельзя повторять эти вопросы и ответы: ${all.map(x=>x.q+' = '+x.a).join('; ')||'нет'}. Верни только JSON {"cats":[{"name":"","items":[{"q":"","a":"","svg":""}]}]}`;
+ for(let n=0;n<2;n++){const d=await sample.json(p,{cache:false});
+  if(!(d.cats?.length==6&&d.cats.every(c=>c.items?.length==5&&c.items.every(x=>x.q&&x.a))))continue;
+  const it=d.cats.flatMap(c=>c.items);
+  if(it.some(x=>uq.has(norm(String(x.q))))||(n==0&&it.some(x=>ua.has(norm(String(x.a))))))continue;
+  (save.q[t]=save.q[t]||{})[r]=d;store();return}
+ throw 0}
+function Q(t,i){const x=save.q[t][Math.floor(i/30)].cats[Math.floor(i%30/5)].items[i%5];let v=x.svg?String(x.svg):'';if(v&&!v.includes('xmlns'))v=v.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+ return{q:esc(String(x.q)),a:String(x.a),p:v?`<img alt="картинка" style="width:min(80%,18rem)" src="data:image/svg+xml,${encodeURIComponent(v)}">`:''}}
+const icon=k=>`<svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${k=='play'?'<path d="M7 4l13 8-13 8z"/>':k=='tv'?'<path d="M3 5h18v12H3zM8 20h8v2H8z"/>':'<path d="M4 3l5 4h6l5-4v11a8 7 0 01-16 0z"/>'}</svg>`;
+let save={};try{save=JSON.parse(localStorage.getItem('svoya3'))||{}}catch(e){}
+save.q=save.q||{};save.done=save.done||{};save.cat=save.cat||{};save.score=save.score||0;
+const store=()=>{try{localStorage.setItem('svoya3',JSON.stringify(save))}catch(e){}};
+let tv=false,teams=[],adm={done:{},cat:{}},timer;
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function show(h){view++;clearInterval(timer);app.innerHTML=h;scrollTo(0,0)}
+const on=(id,f)=>document.getElementById(id).onclick=f;
+function home(){tv=false;document.documentElement.className='';show(`<h1>Своя игра</h1><button class="big" id="p">${icon('play')} Играть</button><button class="big" id="a">${icon('tv')} Для администратора</button>`);on('p',themes);on('a',login)}
+function login(){tv=true;document.documentElement.className='tv';
+ show('<h2>Введите пароль</h2><input type="password" id="pw" aria-label="Пароль" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"> <button id="go">Войти</button><div id="kb"></div><p><button id="back">Назад</button></p>');
+ const go=()=>{const i=document.getElementById('pw');i.value==='Roma05079'?setup(2):(i.value='',i.style.borderColor='var(--no)')};on('go',go);on('back',home);
+ const pw=document.getElementById('pw'),kb=document.getElementById('kb');let up=false;
+ const draw=()=>kb.innerHTML=['1234567890','qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>'<div>'+[...r].map(c=>`<button type="button" class="k">${up?c.toUpperCase():c}</button>`).join('')+'</div>').join('')+`<div><button data-a="up">${up?'Строчные':'Заглавные'}</button> <button data-a="del">Стереть</button></div>`;
+ kb.onclick=e=>{const b=e.target.closest('button');if(!b)return;pw.style.borderColor='';if(b.dataset.a=='up'){up=!up;draw()}else if(b.dataset.a=='del')pw.value=pw.value.slice(0,-1);else pw.value+=b.textContent};draw();document.getElementById('pw').onkeydown=e=>e.key=='Enter'&&go()}
+function setup(k){const C=['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#fb8c00'];
+ show(`<h2>Команды</h2><p>Количество: ${[2,3,4,5,6].map(i=>`<button data-k="${i}" ${i==k?'style="border-color:var(--gold)"':''}>${i}</button>`).join(' ')}</p>${C.slice(0,k).map((c,i)=>`<p><input type="color" id="c${i}" value="${c}" aria-label="Цвет команды"> <input id="n${i}" value="Команда ${i+1}" aria-label="Название команды" maxlength="24"></p>`).join('')}<button class="big" id="go">Выбрать игру</button>`);
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setup(+b.dataset.k));
+ on('go',()=>{teams=C.slice(0,k).map((_,i)=>({n:esc(document.getElementById('n'+i).value.trim()||'Команда '+(i+1)),c:document.getElementById('c'+i).value,s:0}));adm={done:{},cat:{}};try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}themes()})}
+const scores=()=>tv?teams.map(t=>`<span class="score" style="border-color:${t.c}">${t.n}: ${t.s}</span>`).join(''):`<p>Ваш счёт: ${save.score}</p>`;
+function themes(){show(`<button id="back">Главное меню</button><h2>Выберите игру</h2>${scores()}<div class="themes">${THEMES.map((n,i)=>`<button data-t="${i}">${n}</button>`).join('')}</div>`);
+ on('back',home);app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{round=0;board(+b.dataset.t)})}
+function board(t){const S=tv?adm:save;
+ if(S.cat[t]==null){S.cat[t]=Math.floor(Math.random()*90);if(!tv)store()}
+ const data=save.q[t]&&save.q[t][round];
+ show(`<button id="back">К играм</button><h2>${THEMES[t]}</h2><p>${[0,1,2].map(r=>`<button data-r="${r}" ${r==round?'style="border-color:var(--gold);color:var(--gold)"':''}>Раунд ${r+1}</button>`).join(' ')}</p>${data?[0,1,2,3,4,5].map(k=>`<div class="row"><div>${esc(String(data.cats[k].name))}</div>${PR.map((p,d)=>{const j=round*30+k*5+d,x=S.done[t+'-'+j];return`<button data-i="${j}" class="${x?(tv?'used':x):''}" ${x?'disabled':''}>${p}</button>`}).join('')}</div>`).join(''):'<p id="st">Создаю вопросы раунда, это может занять около минуты…</p>'}<div>${scores()}</div>`);
+ on('back',themes);app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{round=+b.dataset.r;board(t)});app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(t,+b.dataset.i));
+ if(!data){const me=view,r=round,key=t+'-'+r;(busy[key]=busy[key]||gen(t,r).finally(()=>delete busy[key])).then(()=>{if(me==view)board(t)},()=>{if(me!=view)return;const e=document.getElementById('st');e.innerHTML='Не удалось создать вопросы. Разрешите странице обращаться к Claude и повторите. <button id="rt">Повторить</button>';on('rt',()=>board(t))})}}
+function pick(t,i){const S=tv?adm:save,cat=S.cat[t]==i,q=Q(t,i),price=PR[i%5];
+ if(!cat)return tv?host(t,i,q,price):solo(t,i,q,price,false);
+ show(`<div class="full">${icon('cat')}<h2>Кот в мешке</h2>${tv?'<p>Кому передаёте вопрос?</p>'+teams.map((m,j)=>`<button class="big" data-j="${j}" style="border-color:${m.c}">${m.n}</button>`).join(''):'<p>Передайте вопрос одному игроку</p><button class="big" id="go">Передал, начать</button>'}</div>`);
+ if(tv)app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>host(t,i,q,price,+b.dataset.j));else on('go',()=>solo(t,i,q,price,true))}
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9:]+/g,'');
+function solo(t,i,q,price,cat){
+ save.done[t+'-'+i]='no';store(); /* вопрос засчитан сразу: пройти повторно нельзя */
+ show(`<div class="time" id="tm">0.0</div>${q.p||''}<form id="f"><p><input id="ans" aria-label="Ваш ответ" autocomplete="off"></p><button>Ответить</button></form>`);
+ const t0=Date.now();timer=setInterval(()=>document.getElementById('tm').textContent=((Date.now()-t0)/1000).toFixed(1),100);
+ document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=norm(document.getElementById('ans').value);if(!v)return;
+  const ok=q.a.split('/').some(a=>norm(a)==v),sec=((Date.now()-t0)/1000).toFixed(1);
+  if(ok){save.done[t+'-'+i]='ok';save.score+=price}else if(cat&&save.score>0)save.score-=Math.floor(save.score/2);store();
+  show(`<div class="full" id="res" style="background:var(--${ok?'ok':'no'})">${ok?'Правильно':'Неправильно'}<p>${sec} с</p></div>`);
+  setTimeout(()=>on('res',()=>board(t)),250)}}
+function host(t,i,q,price,who){
+ adm.done[t+'-'+i]=1;
+ show(`<h2>${who!=null?'Кот в мешке: '+teams[who].n+', ':''}${price}</h2><div class="q">${q.q}</div>${q.p||''}<div id="z"><button class="big" id="s">Показать правильный ответ</button></div>`);
+ on('s',()=>{const z=document.getElementById('z');z.innerHTML=`<div class="q" style="color:var(--gold)">${esc(q.a.split('/')[0])}</div>`+(who!=null?'<button class="big" id="y" style="background:var(--ok)">Ответил правильно</button><button class="big" id="n" style="background:var(--no)">Ответил неправильно</button>':'<button class="big" id="e" style="max-width:none;padding:1.5em">Закончить</button>');
+  if(who!=null){const m=teams[who];on('y',()=>{m.s+=price;board(t)});on('n',()=>{if(m.s>0)m.s-=Math.floor(m.s/2);board(t)})}else on('e',()=>winner(t,price))})}
+function winner(t,price){show(`<h2>Кто ответил правильно и быстрее всех?</h2>${teams.map((m,j)=>`<button class="big" data-j="${j}" style="border-color:${m.c};border-width:6px">${m.n}</button>`).join('')}<button class="big" id="skip">Пропустить</button>`);
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{teams[+b.dataset.j].s+=price;board(t)});on('skip',()=>board(t))}
+home();
+</script></body></html>

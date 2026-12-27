@@ -24,44 +24,26 @@ svg{vertical-align:middle;max-width:100%}
 </style></head><body><main id="app"></main>
 <script>
 const app=document.getElementById('app'),PR=[100,200,300,400,500];
-const pairs=s=>s.split(',').map(x=>x.split(':'));
-const CAP=pairs("Франция:Париж,Италия:Рим,Россия:Москва,Германия:Берлин,Испания:Мадрид,Япония:Токио,Англии:Лондон,Китая:Пекин,Египта:Каир,Греции:Афины,Польши:Варшава,Украины:Киев,Турции:Анкара,Австрии:Вена,Чехии:Прага,Кубы:Гавана,США:Вашингтон,Беларуси:Минск,Норвегии:Осло,Швеции:Стокгольм,Ирана:Тегеран,Ирака:Багдад,Перу:Лима,Ирландии:Дублин,Канады:Оттава,Индии:Нью-Дели/Дели,Аргентины:Буэнос-Айрес,Чили:Сантьяго,Венгрии:Будапешт,Болгарии:София,Дании:Копенгаген,Финляндии:Хельсинки,Бразилии:Бразилиа,Австралии:Канберра,Швейцарии:Берн,Марокко:Рабат,Кении:Найроби,Колумбии:Богота,Венесуэлы:Каракас,Эстонии:Таллин,Латвии:Рига,Литвы:Вильнюс,Монголии:Улан-Батор,Непала:Катманду,Эфиопии:Аддис-Абеба,Новой Зеландии:Веллингтон,Эквадора:Кито,Уругвая:Монтевидео");
-CAP[0][0]="Франции";CAP[1][0]="Италии";CAP[2][0]="России";CAP[3][0]="Германии";CAP[4][0]="Испании";CAP[5][0]="Японии";
-const EL=pairs("O:кислород,H:водород,Fe:железо,Au:золото,Ag:серебро,C:углерод,N:азот,Cu:медь,Na:натрий,Ca:кальций,He:гелий,K:калий,Zn:цинк,Al:алюминий,S:сера,Cl:хлор,Pb:свинец,Sn:олово,Hg:ртуть,P:фосфор,Mg:магний,Si:кремний,Ne:неон,Ni:никель");
-const EN=pairs("кот:cat,собака:dog,дом:house,вода:water,солнце:sun,книга:book,яблоко:apple,молоко:milk,окно:window,школа:school,дерево:tree,река:river,город:city,зима:winter,ключ:key,мост:bridge,подушка:pillow,белка:squirrel,бабочка:butterfly,потолок:ceiling,одуванчик:dandelion,расписание:schedule,жёлудь:acorn,ёж:hedgehog");
-const BK=pairs("«Муму»:Тургенев,«Колобок» (кто сочинил):народ,«Мойдодыр»:Чуковский,«Буратино»:Толстой,«Каштанка»:Чехов,«Незнайка на Луне»:Носов,«Дядя Стёпа»:Михалков,«Золушка»:Перро,«Гадкий утёнок»:Андерсен,«Ревизор»:Гоголь,«Руслан и Людмила»:Пушкин,«Бородино»:Лермонтов,«Война и мир»:Толстой,«Недоросль»:Фонвизин,«Гроза»:Островский,«Левша»:Лесков,«Обломов»:Гончаров,«Идиот»:Достоевский,«Гамлет»:Шекспир,«Дон Кихот»:Сервантес,«Мцыри»:Лермонтов,«Алые паруса»:Грин,«Тихий Дон»:Шолохов,«Фауст»:Гёте");
-const HI=pairs("первого полёта человека в космос:1961,начала Второй мировой войны:1939,окончания Великой Отечественной войны:1945,крещения Руси:988,открытия Америки Колумбом:1492,Бородинской битвы:1812,Октябрьской революции:1917,основания Петербурга:1703,отмены крепостного права в России:1861,Куликовской битвы:1380,первого упоминания Москвы:1147,Ледового побоища:1242,высадки человека на Луну:1969,падения Берлинской стены:1989,распада СССР:1991,начала Первой мировой войны:1914,запуска первого спутника:1957,начала Французской революции:1789,Полтавской битвы:1709,падения Константинополя:1453,аварии в Чернобыле:1986,восстания декабристов:1825,Олимпиады в Москве:1980,принятия Декларации независимости США:1776");
-const WD="кот,дом,лес,сыр,рыба,лиса,гора,окно,книга,школа,лампа,тигр,арбуз,весна,ракета,собака,машина,корова,капуста,самолёт,молоток,тарелка,карандаш,медведь".split(',');
-function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
-const GEN=[
-['Столицы',CAP,a=>'Столица '+a+'?'],['Химия',EL,a=>'Какой элемент обозначается '+a+'?'],['Английский',EN,a=>'Переведите на английский: '+a],['Писатели',BK,a=>'Кто автор: '+a+'?'],['История',HI,a=>'Год '+a+'?'],['Анаграммы',null],['Математика',null],['Числовые ряды',null]];
-const THEMES=Array.from({length:200},(_,i)=>'Игра '+(i+1));let round=0;
-function textQ(t,r,d){const g=t%8,v=Math.floor(t/8),R=rng(t*97+r*13+d*7+5),n=k=>Math.floor(R()*k);for(let i=0;i<3;i++)R();
- if(g<5){const L=GEN[g][1],s=L.length/6,e=L[d*s+(v+r*Math.floor(s/2))%s];return{q:GEN[g][2](e[0]),a:e[1]}}
- if(g==5){const w=WD[d*4+(v+r*2)%4],m=[...w];for(let i=m.length-1;i;i--){const j=n(i+1);[m[i],m[j]]=[m[j],m[i]]}if(m.join('')==w)m.reverse();return{q:'Составьте слово из букв: '+m.join(' ').toUpperCase(),a:w}}
- const a=n(10*(d+1))+3+v,b=n(9)+2+d;
- if(g==6){const m=[[a+' + '+b,a+b],[(a+b)+' − '+b,a],[a+' × '+b,a*b],[(a*b)+' : '+b,a],[a+' × '+b+' + '+a,a*b+a],[a+'² − '+b,a*a-b]][d];return{q:'Сколько будет '+m[0]+'?',a:''+m[1]}}
- let s;if(d<2)s=[0,1,2,3,4].map(i=>a+i*b);else if(d<4)s=[0,1,2,3,4].map(i=>a*(d)**i);else if(d==4)s=[0,1,2,3,4].map(i=>(i+v%9+1+r*4)**2);else{s=[b,b+r+1];while(s.length<5)s.push(s.at(-1)+s.at(-2))}
- return{q:'Продолжите ряд: '+s.slice(0,4).join(', ')+', …',a:''+s[4]}}
-const sv=(c,w=300,h=200)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="картинка к вопросу">${c}</svg>`;
-const FL=[['Франция','v',['#0055a4','#fff','#ef4135']],['Италия','v',['#009246','#fff','#ce2b37']],['Германия','h',['#000','#d00','#ffce00']],['Россия','h',['#fff','#0039a6','#d52b1e']],['Нидерланды/Голландия','h',['#ae1c28','#fff','#21468b']],['Австрия','h',['#ed2939','#fff','#ed2939']],['Бельгия','v',['#000','#fdda24','#ef3340']],['Венгрия','h',['#ce2939','#fff','#477050']],['Украина','h',['#0057b7','#ffd700']],['Литва','h',['#fdb913','#006a44','#c1272d']],['Эстония','h',['#0072ce','#000','#fff']],['Болгария','h',['#fff','#00966e','#d62612']]];
-const flag=f=>sv(f[2].map((c,i)=>{const k=f[2].length;return f[1]=='v'?`<rect x="${i*300/k}" width="${300/k}" height="200" fill="${c}"/>`:`<rect y="${i*200/k}" width="300" height="${200/k}" fill="${c}"/>`}).join(''));
-const shape=(k,x,y)=>k==0?`<circle cx="${x}" cy="${y}" r="18" fill="#ffd23f"/>`:k==1?`<path d="M${x} ${y-20}l20 36h-40z" fill="#4fc3f7"/>`:`<path d="M${x-17} ${y-17}h34v34h-34z" fill="#ff6e6e"/>`;
-function clock(h,m){const p=(a,l,w)=>`<path d="M100 100L${100+l*Math.sin(a)} ${100-l*Math.cos(a)}" stroke="#000" stroke-width="${w}"/>`;let c='<circle cx="100" cy="100" r="96" fill="#fff"/>';for(let i=0;i<12;i++){const a=i*Math.PI/6;c+=`<circle cx="${100+84*Math.sin(a)}" cy="${100-84*Math.cos(a)}" r="${i%3?2:5}"/>`}return sv(c+p((h+m/60)*Math.PI/6,50,7)+p(m*Math.PI/30,76,4),200,200)}
-function picQ(t,d){const R=rng(t*31+d*11+3),n=k=>Math.floor(R()*k);for(let i=0;i<3;i++)R();
- if(d==0){const k=t%5,N=['круг','треугольник','квадрат','пятиугольник/пентагон','шестиугольник/гексагон'];const S=['<circle cx="100" cy="100" r="80"','<path d="M100 20L185 170H15z"','<path d="M30 30h140v140H30z"','<path d="M100 15L185 77L152 178H48L15 77z"','<path d="M55 22h90l45 78-45 78H55L10 100z"'];return{q:'Как называется эта фигура?',a:N[k],p:sv(S[k]+' fill="#ffd23f"/>',200,200)}}
- if(d==1||d==5){const tot=d==1?7+n(8):20+n(10);let c='',cnt=0;for(let i=0;i<tot;i++){const k=d==1?0:n(3);if(d==1||k==1)cnt++;c+=shape(k,25+(i%6)*50,25+Math.floor(i/6)*48)}return{q:d==1?'Сколько здесь кругов?':'Сколько здесь треугольников?',a:''+cnt,p:sv(c,300,250)}}
- if(d==3){const f=FL[t%12];return{q:'Флаг какой страны?',a:f[0],p:flag(f)}}
- const h=1+n(12),m=d==2?0:5*(1+n(11));return{q:d==2?'Который час? (только число)':'Который час? (формат ч:мм)',a:d==2?''+h:h+':'+String(m).padStart(2,'0'),p:clock(h,m)}}
-const gid=(t,r,k)=>(t+r*5+k)%8;
-const Q=(t,i)=>{const r=Math.floor(i/30),k=Math.floor(i%30/5),d=i%5;return k==5?picQ(t*3+r,d):textQ(t*8+gid(t,r,k),r,d)};
+const THEMES='География,Сладости,Космос,Животные,Футбол,Кино,Музыка,История России,Мультфильмы,Еда,Океан,Динозавры,Автомобили,Сказки,Химия,Физика,Биология,Математика,Литература,Живопись,Архитектура,Мифы Древней Греции,Древний Египет,Рим,Средневековье,Пираты,Рыцари,Викинги,Самураи,Индейцы,Столицы мира,Флаги,Реки,Горы,Острова,Пустыни,Вулканы,Леса,Погода,Планеты,Звёзды,Космонавты,Изобретения,Учёные,Компьютеры,Интернет,Видеоигры,Роботы,Телефоны,Самолёты,Поезда,Корабли,Велосипеды,Хоккей,Баскетбол,Теннис,Волейбол,Плавание,Бокс,Шахматы,Олимпийские игры,Формула-1,Гимнастика,Фигурное катание,Лыжи,Фрукты,Овощи,Напитки,Шоколад,Мороженое,Выпечка,Сыры,Специи,Кухни мира,Фастфуд,Кошки,Собаки,Лошади,Птицы,Рыбы,Насекомые,Змеи,Хищники,Морские обитатели,Домашние питомцы,Цветы,Деревья,Грибы,Ягоды,Заповедники,Тело человека,Медицина,Витамины,Спорт,Танцы,Театр,Цирк,Балет,Опера,Фотография,Мода,Обувь,Ювелирные камни,Металлы,Деньги,Профессии,Школа,Праздники,Новый год,Дни рождения,Зима,Весна,Лето,Осень,Россия,Франция,Италия,Испания,Германия,Англия,США,Япония,Китай,Индия,Бразилия,Мексика,Австралия,Африка,Антарктида,Турция,Греция,Египет,Москва,Санкт-Петербург,Пушкин,Гоголь,Чуковский,Гарри Поттер,Властелин колец,Шерлок Холмс,Супергерои,Комиксы,Аниме,Советское кино,Голливуд,Рок-музыка,Поп-музыка,Классическая музыка,Музыкальные инструменты,Русские народные сказки,Пословицы,Фразеологизмы,Русский язык,Английский язык,Языки мира,Алфавиты,Имена,Цвета,Числа,Фигуры,Время и часы,Календарь,Карты,Путешествия,Туризм,Отели,Метро,Дороги,Мосты,Замки,Дворцы,Музеи,Чудеса света,Рекорды,Загадки природы,Экология,Энергия,Электричество,Магниты,Свет,Звук,Вода,Огонь,Воздух,Камни,Строительство,Инструменты,Мебель,Бытовая техника,Игрушки,Конструкторы,Настольные игры,Головоломки,Фокусы,Рыбалка,Поход,Сад и огород,Ферма,Транспорт будущего,Секретные агенты'.split(',');let round=0,view=0;const busy={};
+async function gen(t,r){
+ const all=Object.values(save.q[t]||{}).flatMap(x=>x.cats.flatMap(c=>c.items)),uq=new Set(all.map(x=>norm(x.q))),ua=new Set(all.map(x=>norm(x.a)));
+ const sample=await claude.use('sample');if(!sample)throw 0;
+ const p=`Составь раунд викторины на русском по теме «${THEMES[t]}». Все категории и вопросы строго по этой теме. 6 категорий по 5 вопросов от лёгкого к сложному, шестая категория называется «Картинки». Ответ: 1–3 слова, только достоверные факты. Только в «Картинках» у вопроса есть поле svg: простой рисунок по теме (xmlns, viewBox, до 500 символов) без подписи с ответом, вопрос спрашивает, что нарисовано. Нельзя повторять эти вопросы и ответы: ${all.map(x=>x.q+' = '+x.a).join('; ')||'нет'}. Верни только JSON {"cats":[{"name":"","items":[{"q":"","a":"","svg":""}]}]}`;
+ for(let n=0;n<2;n++){const d=await sample.json(p,{cache:false});
+  if(!(d.cats?.length==6&&d.cats.every(c=>c.items?.length==5&&c.items.every(x=>x.q&&x.a))))continue;
+  const it=d.cats.flatMap(c=>c.items);
+  if(it.some(x=>uq.has(norm(String(x.q))))||(n==0&&it.some(x=>ua.has(norm(String(x.a))))))continue;
+  (save.q[t]=save.q[t]||{})[r]=d;store();return}
+ throw 0}
+function Q(t,i){const x=save.q[t][Math.floor(i/30)].cats[Math.floor(i%30/5)].items[i%5];let v=x.svg?String(x.svg):'';if(v&&!v.includes('xmlns'))v=v.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+ return{q:esc(String(x.q)),a:String(x.a),p:v?`<img alt="картинка" style="width:min(80%,18rem)" src="data:image/svg+xml,${encodeURIComponent(v)}">`:''}}
 const icon=k=>`<svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${k=='play'?'<path d="M7 4l13 8-13 8z"/>':k=='tv'?'<path d="M3 5h18v12H3zM8 20h8v2H8z"/>':'<path d="M4 3l5 4h6l5-4v11a8 7 0 01-16 0z"/>'}</svg>`;
-let save={};try{save=JSON.parse(localStorage.getItem('svoya2'))||{}}catch(e){}
-save.done=save.done||{};save.cat=save.cat||{};save.score=save.score||0;
-const store=()=>{try{localStorage.setItem('svoya2',JSON.stringify(save))}catch(e){}};
+let save={};try{save=JSON.parse(localStorage.getItem('svoya3'))||{}}catch(e){}
+save.q=save.q||{};save.done=save.done||{};save.cat=save.cat||{};save.score=save.score||0;
+const store=()=>{try{localStorage.setItem('svoya3',JSON.stringify(save))}catch(e){}};
 let tv=false,teams=[],adm={done:{},cat:{}},timer;
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function show(h){clearInterval(timer);app.innerHTML=h;scrollTo(0,0)}
+function show(h){view++;clearInterval(timer);app.innerHTML=h;scrollTo(0,0)}
 const on=(id,f)=>document.getElementById(id).onclick=f;
 function home(){tv=false;document.documentElement.className='';show(`<h1>Своя игра</h1><button class="big" id="p">${icon('play')} Играть</button><button class="big" id="a">${icon('tv')} Для администратора</button>`);on('p',themes);on('a',login)}
 function login(){tv=true;document.documentElement.className='tv';
@@ -79,8 +61,10 @@ function themes(){show(`<button id="back">Главное меню</button><h2>В
  on('back',home);app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{round=0;board(+b.dataset.t)})}
 function board(t){const S=tv?adm:save;
  if(S.cat[t]==null){S.cat[t]=Math.floor(Math.random()*90);if(!tv)store()}
- show(`<button id="back">К играм</button><h2>${THEMES[t]}</h2><p>${[0,1,2].map(r=>`<button data-r="${r}" ${r==round?'style="border-color:var(--gold);color:var(--gold)"':''}>Раунд ${r+1}</button>`).join(' ')}</p>${[0,1,2,3,4,5].map(k=>`<div class="row"><div>${k==5?'Картинки':GEN[gid(t,round,k)][0]}</div>${PR.map((p,d)=>{const j=round*30+k*5+d,x=S.done[t+'-'+j];return`<button data-i="${j}" class="${x?(tv?'used':x):''}" ${x?'disabled':''}>${p}</button>`}).join('')}</div>`).join('')}<div>${scores()}</div>`);
- on('back',themes);app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{round=+b.dataset.r;board(t)});app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(t,+b.dataset.i))}
+ const data=save.q[t]&&save.q[t][round];
+ show(`<button id="back">К играм</button><h2>${THEMES[t]}</h2><p>${[0,1,2].map(r=>`<button data-r="${r}" ${r==round?'style="border-color:var(--gold);color:var(--gold)"':''}>Раунд ${r+1}</button>`).join(' ')}</p>${data?[0,1,2,3,4,5].map(k=>`<div class="row"><div>${esc(String(data.cats[k].name))}</div>${PR.map((p,d)=>{const j=round*30+k*5+d,x=S.done[t+'-'+j];return`<button data-i="${j}" class="${x?(tv?'used':x):''}" ${x?'disabled':''}>${p}</button>`}).join('')}</div>`).join(''):'<p id="st">Создаю вопросы раунда, это может занять около минуты…</p>'}<div>${scores()}</div>`);
+ on('back',themes);app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{round=+b.dataset.r;board(t)});app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(t,+b.dataset.i));
+ if(!data){const me=view,r=round,key=t+'-'+r;(busy[key]=busy[key]||gen(t,r).finally(()=>delete busy[key])).then(()=>{if(me==view)board(t)},()=>{if(me!=view)return;const e=document.getElementById('st');e.innerHTML='Не удалось создать вопросы. Разрешите странице обращаться к Claude и повторите. <button id="rt">Повторить</button>';on('rt',()=>board(t))})}}
 function pick(t,i){const S=tv?adm:save,cat=S.cat[t]==i,q=Q(t,i),price=PR[i%5];
  if(!cat)return tv?host(t,i,q,price):solo(t,i,q,price,false);
  show(`<div class="full">${icon('cat')}<h2>Кот в мешке</h2>${tv?'<p>Кому передаёте вопрос?</p>'+teams.map((m,j)=>`<button class="big" data-j="${j}" style="border-color:${m.c}">${m.n}</button>`).join(''):'<p>Передайте вопрос одному игроку</p><button class="big" id="go">Передал, начать</button>'}</div>`);
@@ -98,7 +82,7 @@ function solo(t,i,q,price,cat){
 function host(t,i,q,price,who){
  adm.done[t+'-'+i]=1;
  show(`<h2>${who!=null?'Кот в мешке: '+teams[who].n+', ':''}${price}</h2><div class="q">${q.q}</div>${q.p||''}<div id="z"><button class="big" id="s">Показать правильный ответ</button></div>`);
- on('s',()=>{const z=document.getElementById('z');z.innerHTML=`<div class="q" style="color:var(--gold)">${q.a.split('/')[0]}</div>`+(who!=null?'<button class="big" id="y" style="background:var(--ok)">Ответил правильно</button><button class="big" id="n" style="background:var(--no)">Ответил неправильно</button>':'<button class="big" id="e" style="max-width:none;padding:1.5em">Закончить</button>');
+ on('s',()=>{const z=document.getElementById('z');z.innerHTML=`<div class="q" style="color:var(--gold)">${esc(q.a.split('/')[0])}</div>`+(who!=null?'<button class="big" id="y" style="background:var(--ok)">Ответил правильно</button><button class="big" id="n" style="background:var(--no)">Ответил неправильно</button>':'<button class="big" id="e" style="max-width:none;padding:1.5em">Закончить</button>');
   if(who!=null){const m=teams[who];on('y',()=>{m.s+=price;board(t)});on('n',()=>{if(m.s>0)m.s-=Math.floor(m.s/2);board(t)})}else on('e',()=>winner(t,price))})}
 function winner(t,price){show(`<h2>Кто ответил правильно и быстрее всех?</h2>${teams.map((m,j)=>`<button class="big" data-j="${j}" style="border-color:${m.c};border-width:6px">${m.n}</button>`).join('')}<button class="big" id="skip">Пропустить</button>`);
  app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{teams[+b.dataset.j].s+=price;board(t)});on('skip',()=>board(t))}
